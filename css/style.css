@@ -1,0 +1,620 @@
+/* ==========================================================================
+   Bazopril — bazopril-co.vercel.app
+   Design system. Section components live further down this file.
+
+   WHERE THE COLOURS COME FROM
+   Sampled with PIL from the product photograph. The bottle is almost
+   entirely blue and silver: a bright cyan-blue across the label band
+   (#2090c0, #1080c0), a medium blue beneath it (#0060b0, #0070b0), deep
+   navy in the shadows (#003050, #002040, #001030), pale ice where the
+   artwork fades (#b0d0e0, #c0d0e0, #d0e0f0) and a wide field of silvers.
+   The only warm thing anywhere on it is the heart in the centre of the
+   label, which measured #d8543c. That one colour is the page's accent, and
+   it is used sparingly, because it is used sparingly on the bottle.
+
+   CONTRAST, MEASURED BEFORE A LINE OF CSS WAS WRITTEN
+   Every text colour checked against EVERY ground it can land on. The
+   grounds are --paper, --mist, --ice, --deep, --navy and --ink.
+
+     ink      17.02 / 15.44 / 13.94 on the three light grounds
+     body      8.28 /  7.51 /  6.78
+     body-2    6.65 /  6.03 /  5.45
+     navy     10.68 /  9.69 /  8.75   (links and accents on light)
+     ice      11.74 /  8.75 / 13.94 on --deep, --navy and --ink
+     mist     13.00 /  9.69 / 15.44
+     sky       8.36 /  6.23 /  9.93
+
+   TWO TOKENS ARE FILL ONLY, which is one more than this series usually
+   carries, so both are called out here.
+     --bright  3.42 / 3.10 / 2.80 on the light grounds and 4.19 / 3.12 /
+               4.98 on the dark ones, against the 4.5 normal text needs. It
+               fails nearly everywhere, so it tints backgrounds and rules
+               and never holds text.
+     --ember   3.89 / 3.53 / 3.19 on light and 3.68 / 2.74 / 4.37 on dark.
+               Same rule: it draws the pulse line and nothing else.
+   Their text partners are --blue-d (7.12 / 6.46 / 5.83) and --ember-d
+   (5.81 / 5.27 / 4.76). Any new accent uses a partner, never the fill.
+   The audit enforces this for both.
+   ========================================================================== */
+
+:root{
+  /* grounds, light to dark */
+  --paper:#fbfcfe;
+  --mist:#eaf2f8;
+  --ice:#d8e8f3;
+  --navy:#0a3f66;
+  --deep:#042a47;
+  --ink:#0b1b28;
+
+  /* type */
+  --body:#3d4f5c;
+  --body-2:#4b5d6b;
+
+  /* accent */
+  --blue:#0a6aa8;       /* button fill: white on it is 5.77 */
+  --blue-d:#075a90;     /* the text partner */
+  --bright:#1f92c6;     /* FILL ONLY — see the note above */
+  --ember:#d8543c;      /* FILL ONLY — the heart on the label */
+  --ember-d:#b23a24;    /* the warm text partner */
+  --sky:#9ec9e4;
+
+  /* hairlines */
+  --line:#dbe6ef;
+  --line-2:#c3d4e2;
+  --line-d:#1b4e78;     /* hairline on a dark ground */
+
+  --display:"Archivo","Archivo Fallback",system-ui,sans-serif;
+  --text:"Literata","Literata Fallback",Georgia,serif;
+
+  --wide:84rem;
+  --round:14px;
+  --round-s:9px;
+}
+
+/* --------------------------------------------------------------- 1. Fonts
+   Self-hosted single-axis variable files, 34KB and 51KB. The fallback
+   @font-face carries metric overrides computed from each font's own average
+   lowercase advance — against Arial for the sans, Georgia for the serif —
+   so the fallback occupies the same space and the swap moves nothing. */
+@font-face{
+  font-family:"Archivo";
+  src:url("../fonts/archivo.woff2") format("woff2-variations");
+  font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{
+  font-family:"Literata";
+  src:url("../fonts/literata.woff2") format("woff2-variations");
+  font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{
+  font-family:"Archivo Fallback";
+  src:local("Arial");
+  size-adjust:101.56%;ascent-override:86.45%;descent-override:20.68%}
+@font-face{
+  font-family:"Literata Fallback";
+  src:local("Georgia");
+  size-adjust:98.11%;ascent-override:119.96%;descent-override:31.39%}
+
+/* ---------------------------------------------------------------- 2. Base
+   The body face is a serif, which is unusual for a page like this and
+   deliberate: Literata was drawn for long reading at small sizes, and this
+   page asks someone to read carefully about their own blood pressure. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--body);
+  font-family:var(--text);
+  font-size:clamp(1.01rem,.42vw + .92rem,1.1rem);
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased}
+
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);
+  line-height:1.12;letter-spacing:-.022em;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-.033em}
+h2{font-size:clamp(1.7rem,3.1vw,2.45rem);letter-spacing:-.028em}
+h3{font-size:clamp(1.1rem,1.4vw,1.26rem);letter-spacing:-.014em;font-weight:700}
+p{margin:0 0 1.05rem}
+a{color:var(--navy);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--blue-d)}
+img{max-width:100%}
+ul,ol{margin:0 0 1.05rem;padding-left:1.2rem}
+li{margin:0 0 .45rem}
+:focus-visible{outline:3px solid var(--blue-d);outline-offset:3px;border-radius:4px}
+
+.hold{width:min(var(--wide),100% - 2.8rem);margin-inline:auto}
+.leap{position:absolute;left:-9999px}
+.leap:focus{left:1rem;top:1rem;z-index:99;background:var(--ink);color:#fff;
+  padding:.7rem 1.1rem;border-radius:var(--round-s)}
+
+/* ------------------------------------------------------------- 3. Buttons
+   SPECIFICITY TRAP. `.nav a` is (0,1,1) and `.cta` is only (0,1,0), so a
+   nav link's colour out-ranks the button's own and the button comes out
+   looking like a link. Every container that styles its links needs an
+   `a.cta` partner declared LAST in its own block. Same for the dark bands. */
+.cta{display:inline-flex;align-items:center;justify-content:center;
+  gap:.5rem;font-family:var(--display);font-weight:700;font-size:1rem;
+  letter-spacing:.002em;text-decoration:none;
+  padding:.95rem 1.7rem;border-radius:var(--round-s);
+  background:var(--blue);color:#fff;border:0;cursor:pointer;
+  transition:background .18s ease,transform .18s ease}
+.cta:hover{background:var(--blue-d);color:#fff;transform:translateY(-1px)}
+.cta:active{transform:translateY(0)}
+.cta--ghost{background:transparent;color:var(--ink);
+  border:1px solid var(--line-2)}
+.cta--ghost:hover{background:var(--mist);color:var(--ink)}
+.cta--wide{width:100%}
+
+/* ---------------------------------------------------------------- 4. Bands */
+.band{padding:clamp(3rem,6vw,5.2rem) 0}
+.band > .hold > h2{text-align:center;margin:0 auto .5rem;max-width:23ch}
+.band > .hold > h2::after{content:"";display:block;width:3.2rem;height:2px;
+  border-radius:2px;margin:.85rem auto 0;
+  background:linear-gradient(90deg,var(--ember),var(--bright))}
+.band--navy > .hold > h2::after,.band--deep > .hold > h2::after,
+.band--ink > .hold > h2::after{background:linear-gradient(90deg,var(--sky),var(--bright))}
+.band__lead{text-align:center;max-width:62ch;margin:0 auto 2.4rem;
+  color:var(--body-2);font-size:1.04rem}
+/* Body copy is left-aligned and full width. Only the headline and its lead
+   are centred; a centred paragraph of forty lines is unreadable.
+   SPECIFICITY TRAP, same family as the button one above: `.band p` is
+   (0,1,1) and `.band__lead` is only (0,1,0), so the blanket rule out-ranks
+   the lead's own centring and silently flattens it. The partner below has
+   to come after it, and has to name the element to outrank it. */
+.band p{text-align:left}
+.band p.band__lead{text-align:center}
+
+.band--paper{background:var(--paper)}
+.band--mist{background:var(--mist)}
+.band--ice{background:var(--ice)}
+.band--navy{background:var(--navy)}
+.band--deep{background:var(--deep)}
+.band--ink{background:var(--ink)}
+
+.band--navy,.band--deep,.band--ink{color:var(--ice)}
+.band--navy h2,.band--deep h2,.band--ink h2,
+.band--navy h3,.band--deep h3,.band--ink h3{color:#fff}
+.band--navy .band__lead,.band--deep .band__lead,.band--ink .band__lead{color:var(--sky)}
+.band--navy a,.band--deep a,.band--ink a{color:var(--sky)}
+.band--navy a:hover,.band--deep a:hover,.band--ink a:hover{color:#fff}
+/* Declared last, so the button keeps its own colours inside a dark band.
+   On a dark ground the fill flips to --ice with --ink text, 13.94. */
+.band--navy a.cta,.band--deep a.cta,.band--ink a.cta{
+  background:var(--ice);color:var(--ink)}
+.band--navy a.cta:hover,.band--deep a.cta:hover,.band--ink a.cta:hover{
+  background:#fff;color:var(--ink)}
+.band--navy a.cta--ghost,.band--deep a.cta--ghost,.band--ink a.cta--ghost{
+  background:transparent;color:#fff;border-color:var(--line-d)}
+.band--navy a.cta--ghost:hover,.band--deep a.cta--ghost:hover,
+.band--ink a.cta--ghost:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* ----------------------------------------------------------- 5. Top strip */
+.top{background:var(--ink);color:var(--ice);font-family:var(--display);
+  font-size:.86rem;line-height:1.5;padding:.6rem 0;font-weight:500}
+.top .hold{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.9rem}
+.top span{display:inline-flex;align-items:center;gap:.5rem}
+.top span::before{content:"";flex:0 0 auto;width:.4rem;height:.4rem;
+  border-radius:50%;background:var(--bright)}
+.top b{color:#fff;font-weight:700}
+
+/* ----------------------------------------------------------- 6. Navigation
+   The brand slot carries the product name, never the domain. */
+.nav{position:sticky;top:0;z-index:40;background:rgba(251,252,254,.94);
+  backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+.nav .hold{display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0}
+.brand{font-family:var(--display);font-weight:800;font-size:1.42rem;
+  letter-spacing:-.034em;color:var(--ink);text-decoration:none}
+.brand sup{font-size:.46em;vertical-align:super;color:var(--blue-d)}
+.nav-links{display:flex;align-items:center;gap:1.7rem}
+.nav-links a{font-family:var(--display);font-size:.95rem;font-weight:500;
+  color:var(--body);text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
+.nav-btn{display:none;font-family:var(--display);font-weight:600;
+  font-size:.93rem;background:transparent;color:var(--ink);
+  border:1px solid var(--line-2);border-radius:999px;padding:.5rem 1.1rem}
+/* Declared last in this block: see the specificity note in section 3. */
+.nav a.cta{color:#fff;font-size:.93rem;padding:.6rem 1.3rem}
+.nav a.cta:hover{color:#fff}
+
+/* -------------------------------------------------------------- 7. Hero
+   "The masthead and the shelf." The headline gets a deep band of its own
+   with nothing else in it, and a white shelf then rises up and overlaps the
+   bottom third of that band, carrying the product, the opening paragraph,
+   the buttons and three plain figures. Every earlier build in this series
+   put the headline and the product side by side inside one block; here they
+   are in two blocks that overlap, which is what gives the page its shape.
+   The copy sits before the image in the source order, so the stacked phone
+   layout needs no reordering. */
+.open{position:relative}
+.masthead{position:relative;overflow:hidden;
+  background:
+    radial-gradient(42rem 26rem at 78% 10%,#0d4f7e,transparent 70%),
+    linear-gradient(170deg,var(--navy),var(--deep) 72%);
+  padding:clamp(2.6rem,5vw,4.4rem) 0 clamp(5.5rem,9vw,8rem)}
+/* The one warm mark on the page, drawn the width of the band. It is the
+   colour of the heart on the bottle and it is the only place --ember
+   appears, because on the bottle the red is one small shape too. */
+.pulse{display:block;margin:clamp(1.6rem,3vw,2.4rem) 0 0;
+  height:2px;border-radius:2px;background:linear-gradient(90deg,
+    var(--ember),var(--bright) 46%,var(--ember) 82%,transparent);
+  transform-origin:left center;opacity:.85}
+.masthead .hold{position:relative;z-index:2}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.65rem;
+  font-family:var(--display);font-size:.78rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--sky);
+  margin:0 0 1.2rem}
+.eyebrow span{width:1.8rem;height:1px;background:var(--bright)}
+
+.masthead h1{margin:0;max-width:19ch;color:#fff;text-wrap:balance}
+.masthead h1 em{font-style:normal;color:var(--sky)}
+
+/* The shelf rises into the band above it. */
+.shelf{position:relative;z-index:3;margin-top:clamp(-6rem,-7vw,-4rem);
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--round);box-shadow:0 26px 60px rgba(4,42,71,.17);
+  padding:clamp(1.5rem,2.6vw,2.2rem);
+  display:grid;grid-template-columns:.84fr 1.32fr .84fr;
+  gap:clamp(1.2rem,2.4vw,2.2rem);align-items:center}
+/* The copy comes FIRST in the markup so that stacked on a phone the
+   paragraph and the buttons sit above the fold and the bottle crests below
+   them. On a wide screen the three cells are placed explicitly, so the
+   bottle can still sit on the left without the source order changing. */
+.shelf-copy{grid-column:2;grid-row:1}
+.vial{grid-column:1;grid-row:1}
+.rail{grid-column:3;grid-row:1}
+
+.shelf-copy .lede{font-family:var(--text);
+  font-size:clamp(1.04rem,.5vw + .93rem,1.14rem);
+  color:var(--body);margin:0 0 1.4rem}
+.shelf-copy .lede b{color:var(--ink);font-weight:700}
+.open-go{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 .9rem}
+.shelf-copy .pay{font-size:.92rem;color:var(--body-2);margin:0}
+
+.vial{margin:0}
+.vial img{display:block;width:100%;max-width:15rem;height:auto;
+  margin-inline:auto;filter:drop-shadow(0 16px 26px rgba(4,42,71,.22))}
+
+/* Three figures off the label and the seller's own terms. A thin rail
+   rather than a row of cards, so it reads as a margin note. */
+.rail{list-style:none;margin:0;padding:0 0 0 clamp(1rem,1.6vw,1.4rem);
+  border-left:1px solid var(--line)}
+.rail li{margin:0 0 .9rem}
+.rail li:last-child{margin-bottom:0}
+.rail b{display:block;font-family:var(--display);font-weight:800;
+  font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.03em;color:var(--ink);
+  line-height:1.05}
+.rail span{display:block;font-size:.88rem;color:var(--body-2);line-height:1.45}
+
+/* ------------------------------------------------------------- 8. Motion
+   Three keyframes, transform and opacity only, so every frame is handled by
+   the compositor and none of it touches layout. One orchestrated moment on
+   load rather than an effect on every section. */
+@keyframes lift{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shelfIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes drawline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.masthead .hold > *{opacity:0;animation:lift .72s cubic-bezier(.22,.8,.3,1) forwards}
+.masthead .eyebrow{animation-delay:.05s}
+.masthead h1{animation-delay:.13s}
+.pulse{animation:drawline 1.1s cubic-bezier(.22,.8,.3,1) .5s both}
+.shelf{opacity:0;animation:shelfIn .85s cubic-bezier(.22,.8,.3,1) .26s forwards}
+
+@media (prefers-reduced-motion:reduce){
+  .masthead .hold > *,.pulse,.shelf{
+    animation:none;opacity:1;transform:none;
+    animation-iteration-count:1!important}
+  .pulse{opacity:.75}
+}
+
+/* ----------------------------------------------------- 9. Narrow screens */
+@media (max-width:1080px){
+  .shelf{grid-template-columns:1fr;gap:1.6rem;
+    max-width:38rem;margin-inline:auto}
+  /* Stacked, the rail is a row along the bottom rather than a side column. */
+  /* Explicit placement comes off, so the cells fall back to source
+     order: copy, bottle, rail. */
+  .shelf-copy,.vial,.rail{grid-column:auto;grid-row:auto}
+  .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+    border-left:0;border-top:1px solid var(--line);
+    padding:1.2rem 0 0}
+  .rail li{margin:0}
+  .vial img{max-width:12rem}
+  .masthead h1{max-width:none}
+}
+@media (max-width:860px){
+  .nav-btn{display:inline-block}
+  .nav-links{position:absolute;left:0;right:0;top:100%;
+    display:none;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--paper);border-bottom:1px solid var(--line);
+    padding:.5rem 0 .9rem}
+  .nav-links.open{display:flex}
+  .nav .hold{position:relative}
+  .nav-links a{padding:.7rem calc((100vw - min(var(--wide),100vw - 2.8rem)) / 2)}
+  .nav a.cta{margin:.5rem calc((100vw - min(var(--wide),100vw - 2.8rem)) / 2) 0;
+    justify-content:center}
+  .top .hold{justify-content:flex-start;gap:.3rem 1.4rem}
+}
+@media (max-width:560px){
+  .rail{grid-template-columns:1fr;gap:.8rem}
+}
+
+/* ======================================================================
+   SECTION COMPONENTS
+   ====================================================================== */
+
+/* ------------------------------------------------------- 10. Shared bits */
+.prose{max-width:74ch;margin-inline:auto}
+.prose p:last-child{margin-bottom:0}
+.note{max-width:76ch;margin:1.5rem auto 0;font-size:.95rem;color:var(--body-2)}
+.band--navy .note,.band--deep .note,.band--ink .note{color:var(--sky)}
+
+.mid-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:.8rem 1.15rem;margin:2.2rem 0 0;padding-top:1.7rem;
+  border-top:1px solid var(--line)}
+.mid-cta span{font-size:.95rem;color:var(--body-2)}
+.band--navy .mid-cta,.band--deep .mid-cta,.band--ink .mid-cta{
+  border-top-color:var(--line-d)}
+.band--navy .mid-cta span,.band--deep .mid-cta span,.band--ink .mid-cta span{
+  color:var(--sky)}
+
+/* Numbered steps. GRID CHILD-COUNT TRAP: an li built as a two-column grid
+   with three children -- the number, a <b> and the trailing text node --
+   drops the text onto a second row in the narrow first column and sets it
+   one word per line. A hanging indent with the marker positioned out of
+   flow has no child count to get wrong. */
+.steps{list-style:none;margin:0 auto;padding:0;max-width:72ch}
+.steps li{position:relative;padding-left:3.2rem;margin:0 0 1.25rem}
+.steps li:last-child{margin-bottom:0}
+.steps b{color:var(--ink)}
+.band--navy .steps b,.band--deep .steps b,.band--ink .steps b{color:#fff}
+.steps .n{position:absolute;left:0;top:.05rem;width:2.15rem;height:2.15rem;
+  display:grid;place-items:center;border-radius:var(--round-s);
+  background:var(--mist);color:var(--navy);
+  font-family:var(--display);font-weight:800;font-size:1rem}
+.band--navy .steps .n,.band--deep .steps .n,.band--ink .steps .n{
+  background:var(--ice);color:var(--ink)}
+.steps--tight li{margin-bottom:.9rem}
+
+/* The caution block carries its own light ground so it reads the same
+   whether the band under it is paper or navy. --ink on --ice is 13.94. */
+.warn{display:flex;gap:1rem;align-items:flex-start;text-align:left;
+  max-width:86ch;margin:1.8rem 0 0;padding:1.25rem 1.45rem;
+  background:var(--ice);border-radius:var(--round);color:var(--ink)}
+.warn p{margin:0;color:var(--ink);font-size:1rem}
+.warn a{color:var(--blue-d)}
+.warn-i{flex:0 0 auto;width:1.85rem;height:1.85rem;display:grid;
+  place-items:center;border-radius:50%;background:var(--ember-d);color:#fff;
+  font-family:var(--display);font-weight:800;font-size:1.1rem;line-height:1}
+/* The one on the doctor band leads the section rather than following it,
+   and sits on white so it carries the most weight on the page. */
+.warn--urgent{margin:0 0 2.2rem;background:#fff}
+
+/* ----------------------------------------------- 11. The six plants
+   A translation list rather than an ingredient panel: the label's name on
+   the left, the name a person would use on the right. That pairing is the
+   whole point of the section, so it is the first line of each item. */
+.six{list-style:none;margin:0;padding:0;counter-reset:six;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.six li{counter-increment:six;margin:0;padding:1.4rem 1.6rem;
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--round)}
+.six-pair{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .7rem;
+  margin:0 0 .6rem}
+.six-plain{font-family:var(--display);font-weight:800;font-size:1.22rem;
+  letter-spacing:-.022em;color:var(--ink);line-height:1.2}
+.six-what{margin:0;font-size:.99rem}
+
+/* ----------------------------------------------------------- 12. How to use */
+.howto{display:grid;grid-template-columns:1.3fr .7fr;
+  gap:clamp(1.6rem,3vw,2.8rem);align-items:start}
+.show-shot{margin:0}
+.show-shot img{display:block;width:100%;max-width:14rem;height:auto;
+  margin-inline:auto}
+.show-shot figcaption{margin-top:.8rem;font-size:.9rem;color:var(--body-2);
+  text-align:center}
+
+/* --------------------------------------------------- 13. Paired readings */
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;
+  align-items:start}
+.pair{background:rgba(255,255,255,.055);border:1px solid var(--line-d);
+  border-radius:var(--round);padding:1.7rem 1.8rem}
+.pair-job{margin:0 0 .35rem;font-family:var(--display);font-size:.76rem;
+  font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--sky)}
+.pair h3{margin:0 0 .9rem}
+.pair-say{margin:0 0 .9rem;padding:.75rem 1rem;border-radius:var(--round-s);
+  background:var(--ice);color:var(--ink);font-size:1rem}
+.pair-say b{color:var(--ink)}
+.pair p{font-size:1rem}
+.pair p:last-child{margin-bottom:0}
+.pairs-foot{max-width:78ch;margin:1.7rem auto 0;font-size:.99rem;
+  color:var(--sky)}
+
+/* ------------------------------------------------------- 14. Three-up */
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;
+  align-items:start}
+.free--four{grid-template-columns:repeat(4,1fr)}
+.free article{padding:1.5rem 1.6rem;background:var(--mist);
+  border-radius:var(--round)}
+.band--mist .free article{background:var(--paper)}
+.free h3{margin:0 0 .6rem}
+.free p{margin:0;font-size:.99rem}
+.free-src{max-width:none;margin:1.4rem 0 0;font-size:.92rem;color:var(--body-2);
+  text-align:center}
+.band--navy .free-src,.band--deep .free-src,.band--ink .free-src{color:var(--sky)}
+
+/* ------------------------------------------------------------ 15. Prices */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.tier{display:flex;flex-direction:column;text-align:center;
+  padding:1.6rem 1.5rem 1.7rem;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--round)}
+.tier--best{border:2px solid var(--navy);
+  box-shadow:0 16px 36px rgba(4,42,71,.12)}
+.tier-tag{margin:0 0 1rem;font-family:var(--display);font-size:.74rem;
+  font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--blue-d);text-align:center}
+.tier .shot{height:11rem;margin:0 auto .9rem}
+.tier .shot img{max-height:11rem}
+.tier-n{margin:0;font-family:var(--display);font-weight:800;font-size:1.5rem;
+  letter-spacing:-.03em;color:var(--ink);text-align:center}
+.tier-sup{margin:.1rem 0 .9rem;font-size:.9rem;color:var(--body-2);
+  text-align:center}
+.tier-price{margin:0;text-align:center;font-family:var(--display)}
+.tier-price b{font-size:2.4rem;font-weight:800;letter-spacing:-.038em;
+  color:var(--ink)}
+.tier-price s{margin-left:.4rem;font-size:1.05rem;color:var(--body-2);
+  font-family:var(--text)}
+.tier-each{margin:.25rem 0 1rem;font-size:.93rem;color:var(--blue-d);
+  font-weight:700;text-align:center;font-family:var(--display)}
+.tier-list{list-style:none;margin:0 0 1.3rem;padding:0;text-align:left;
+  font-size:.93rem;flex:1 1 auto}
+.tier-list li{position:relative;padding-left:1.5rem;margin:0 0 .4rem;
+  color:var(--body-2)}
+.tier-list li::before{content:"";position:absolute;left:.15rem;top:.62rem;
+  width:.6rem;height:.3rem;border-left:2px solid var(--blue-d);
+  border-bottom:2px solid var(--blue-d);transform:rotate(-45deg)}
+
+/* --------------------------------------------- 16. Fixed-height slots
+   TWO RULES, AND WHEN EACH APPLIES.
+   Where a supplied image stands alone -- the hero, the seal, the review
+   shots, the bottle beside the instructions -- the WIDTH is capped and the
+   height runs free, so the file keeps its own proportions exactly. Capping
+   the height instead forces a letterbox or a squash on a shape that is not
+   known in advance.
+   Where several supplied images share a row of cards, that is not enough: a
+   card grid stretches every card to the tallest, so one unusually tall file
+   drags its neighbours' text down. There the reserved box comes from a
+   wrapper of fixed height and the image centres inside it.
+   Two details that are easy to get wrong, both measured on earlier builds:
+   max-height:100% on a centred grid item has no definite height to resolve
+   against and is silently dropped, so each slot states its cap in the same
+   absolute unit as its own height; and a MISSING image renders its alt text
+   at the text's own size, which spilled 206px out of the slot and over the
+   card's copy, so the slot clips. A real image is never clipped, because
+   the cap has already scaled it. */
+.shot{display:grid;place-items:center;overflow:hidden}
+.shot img{display:block;width:auto;max-width:100%;height:auto;
+  font-size:.8rem;line-height:1.4;color:var(--body-2);text-align:center}
+
+/* ---------------------------------------------------------- 17. Guarantee */
+.seal-row{display:grid;grid-template-columns:.6fr 1.4fr;
+  gap:clamp(1.6rem,3.4vw,3rem);align-items:start}
+.seal{margin:0}
+.seal img{display:block;width:100%;max-width:17rem;height:auto;
+  margin-inline:auto}
+
+/* ----------------------------------------------------------- 18. Voices */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;
+  align-items:start}
+.voices figure{margin:0}
+.voices img{display:block;width:100%;max-width:21rem;height:auto;
+  margin-inline:auto;border:1px solid var(--line-2);
+  border-radius:var(--round);background:var(--paper)}
+
+/* -------------------------------------------------------- 19. Checklist */
+.check{list-style:none;margin:0 auto;padding:0;max-width:78ch;display:grid;gap:.7rem}
+.check li{position:relative;padding-left:2.1rem;margin:0}
+.check li::before{content:"";position:absolute;left:0;top:.6rem;
+  width:.7rem;height:.7rem;border-radius:2px;border:2px solid var(--sky)}
+.check b{color:#fff}
+
+/* --------------------------------------------------------------- 20. Fit */
+.fit{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.fit-col{padding:1.6rem 1.75rem;background:var(--paper);
+  border-radius:var(--round)}
+.band--paper .fit-col{background:var(--mist)}
+.fit-col h3{margin:0 0 .9rem}
+.fit-col ul{margin:0;padding-left:1.15rem}
+.fit-col li{font-size:.99rem}
+.fit-col li:last-child{margin-bottom:0}
+
+/* -------------------------------------------------------------- 21. FAQ */
+.qa{max-width:78ch;margin-inline:auto}
+.qa details{border-bottom:1px solid var(--line-2)}
+.qa summary{cursor:pointer;list-style:none;padding:1.15rem 2.4rem 1.15rem 0;
+  position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary h3{display:inline;margin:0}
+.qa summary::after{content:"";position:absolute;right:.4rem;top:1.5rem;
+  width:.6rem;height:.6rem;border-right:2px solid var(--navy);
+  border-bottom:2px solid var(--navy);transform:rotate(45deg);
+  transition:transform .2s ease}
+.qa details[open] summary::after{transform:rotate(225deg)}
+.qa details p{margin:0 0 1.2rem;max-width:72ch}
+
+/* ------------------------------------------------------- 22. Quick facts */
+.facts{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 2.4rem}
+.facts > div{display:grid;grid-template-columns:11.5rem 1fr;gap:.3rem 1.2rem;
+  padding:.9rem 0;border-top:1px solid var(--line-2);align-items:baseline}
+.facts dt{font-family:var(--display);font-weight:700;color:var(--ink);
+  font-size:.95rem}
+.facts dd{margin:0;font-size:.95rem;color:var(--body-2)}
+
+/* ----------------------------------------------------------- 23. Footer */
+.foot{background:var(--ink);color:var(--ice);
+  padding:clamp(2.6rem,5vw,4rem) 0 5.5rem}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;
+  padding-bottom:2rem;border-bottom:1px solid var(--line-d)}
+.sig{margin:0 0 .6rem;font-family:var(--display);font-weight:800;
+  font-size:1.5rem;letter-spacing:-.034em;color:#fff}
+.sig sup{font-size:.46em;vertical-align:super;color:var(--sky)}
+.foot-d{margin:0;font-size:.94rem;color:var(--sky);max-width:34ch}
+.foot-nav{display:flex;flex-direction:column;gap:.5rem}
+.foot-nav h2{font-family:var(--display);font-size:.76rem;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--sky);
+  margin:0 0 .35rem;text-align:left}
+.foot-nav a{font-size:.94rem;color:var(--ice);text-decoration:none}
+.foot-nav a:hover{color:#fff;text-decoration:underline}
+.foot-dis{margin:1.5rem 0 0;font-size:.86rem;line-height:1.7;
+  color:var(--sky);max-width:92ch}
+.foot-c{margin:1.5rem 0 0;font-size:.86rem;color:var(--sky)}
+
+/* ------------------------------------------------------------- 24. Dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(11,27,40,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line-d);padding:.7rem 0;
+  transform:translateY(110%);
+  transition:transform .28s cubic-bezier(.22,.8,.3,1)}
+.dock.on{transform:none}
+.dock .hold{display:flex;align-items:center;justify-content:space-between;
+  gap:1rem}
+.dock p{margin:0;color:#fff;font-family:var(--display);font-weight:800;
+  font-size:1.05rem;letter-spacing:-.025em}
+.dock span{display:block;font-family:var(--text);font-weight:400;
+  font-size:.85rem;color:var(--sky);letter-spacing:0}
+.dock a.cta{background:var(--ice);color:var(--ink);padding:.68rem 1.35rem;
+  font-size:.94rem}
+.dock a.cta:hover{background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.dock{transition:none}}
+
+/* --------------------------------------- 25. Sections on narrow screens
+   Multi-column grids go to one rather than leaving an orphan row. */
+@media (max-width:1080px){
+  .howto{grid-template-columns:1fr}
+  .show-shot img{max-width:11rem}
+  .pairs{grid-template-columns:1fr}
+  .seal-row{grid-template-columns:1fr;gap:1.6rem}
+  .seal img{max-width:13rem}
+  .packs{grid-template-columns:1fr;max-width:34rem;margin-inline:auto}
+  /* Source order puts the six-bottle pack second so it is flanked on a wide
+     screen. Stacked, the best-value pack should lead. */
+  .tier--best{order:-1}
+  .free,.free--four,.voices{grid-template-columns:1fr;max-width:38rem;
+    margin-inline:auto}
+  .facts{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .six{grid-template-columns:1fr}
+  .fit{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr;gap:1.8rem}
+  .foot-top > :first-child{grid-column:1 / -1}
+  .dock p span{display:inline;margin-left:.3rem}
+}
+@media (max-width:620px){
+  .hold{width:min(var(--wide),100% - 2rem)}
+  .facts > div{grid-template-columns:1fr}
+  .warn{flex-direction:column;gap:.75rem}
+  .dock p{font-size:.94rem}
+  .dock a.cta{padding:.65rem 1.05rem;font-size:.91rem}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Bazopril \u2014 Advanced Blood Pressure Support Formula",
+  "short_name": "Bazopril",
+  "description": "What the six plants in Bazopril really are, every price, and how the 365-day money-back promise works.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbfcfe",
+  "theme_color": "#0b1b28",
+  "icons": [
+    {
+      "src": "/images/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

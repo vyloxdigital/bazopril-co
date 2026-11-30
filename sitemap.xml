@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://bazopril-co.vercel.app/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bazopril-co.vercel.app/images/bazopril-hero.webp</image:loc>
+      <image:title>Bazopril advanced blood pressure support formula, 60 capsules</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bazopril-co.vercel.app/images/bazopril-3-bottles-guarantee.webp</image:loc>
+      <image:title>Bazopril three-bottle pack with the 365-day money-back guarantee</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bazopril-co.vercel.app/images/bazopril-6-bottles-guarantee.webp</image:loc>
+      <image:title>Bazopril six-bottle pack with the 365-day money-back guarantee</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bazopril-co.vercel.app/images/bazopril-guarantee.webp</image:loc>
+      <image:title>The Bazopril 365-day money-back guarantee seal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bazopril-co.vercel.app/images/bazopril-review-1.webp</image:loc>
+      <image:title>A Bazopril customer story supplied by the seller</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bazopril-co.vercel.app/images/bazopril-review-2.webp</image:loc>
+      <image:title>A second Bazopril customer story supplied by the seller</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bazopril-co.vercel.app/images/bazopril-review-3.webp</image:loc>
+      <image:title>A third Bazopril customer story supplied by the seller</image:title>
+    </image:image>
+  </url>
+</urlset>
